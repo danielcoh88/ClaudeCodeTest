@@ -330,6 +330,18 @@
 
   clearCompletedBtn.addEventListener("click", clearCompleted);
 
+  // --- Button Component Demo ---
+
+  const demoToggleBtn = document.getElementById("demo-toggle-loading");
+  if (demoToggleBtn) {
+    demoToggleBtn.addEventListener("click", function () {
+      this.classList.toggle("btn-loading");
+      this.textContent = this.classList.contains("btn-loading")
+        ? "Loading..."
+        : "Click to Toggle Loading";
+    });
+  }
+
   // --- Init ---
 
   loadTasks();
