@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>Task Manager</h1>
+      <p class="subtitle">Organize your work, get things done</p>
+    </header>
+
+    <section class="task-form-section">
+      <form id="task-form">
+        <div class="form-row">
+          <input type="text" id="task-title" placeholder="Task title..." required>
+          <button type="submit" id="add-btn">Add Task</button>
+        </div>
+        <div class="form-row">
+          <textarea id="task-description" placeholder="Description (optional)" rows="2"></textarea>
+        </div>
+        <div class="form-row form-options">
+          <div class="form-group">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="task-due-date">Due Date</label>
+            <input type="date" id="task-due-date">
+          </div>
+          <div class="form-group">
+            <label for="task-category">Category</label>
+            <input type="text" id="task-category" placeholder="e.g. Work, Personal">
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="controls-section">
+      <div class="filter-controls">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+      <div class="sort-controls">
+        <label for="sort-select">Sort by:</label>
+        <select id="sort-select">
+          <option value="created-desc">Newest First</option>
+          <option value="created-asc">Oldest First</option>
+          <option value="priority">Priority</option>
+          <option value="due-date">Due Date</option>
+          <option value="alpha">Alphabetical</option>
+        </select>
+      </div>
+      <div class="search-controls">
+        <input type="text" id="search-input" placeholder="Search tasks...">
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <div class="stat" id="stat-total"><span class="stat-num">0</span> Total</div>
+      <div class="stat" id="stat-active"><span class="stat-num">0</span> Active</div>
+      <div class="stat" id="stat-completed"><span class="stat-num">0</span> Completed</div>
+    </section>
+
+    <section class="task-list-section">
+      <ul id="task-list"></ul>
+      <div id="empty-state" class="empty-state">
+        <p>No tasks yet. Add one above to get started!</p>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <button id="clear-completed-btn">Clear Completed</button>
+    </footer>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h2>Edit Task</h2>
+      <form id="edit-form">
+        <input type="hidden" id="edit-task-id">
+        <div class="form-row">
+          <input type="text" id="edit-title" placeholder="Task title..." required>
+        </div>
+        <div class="form-row">
+          <textarea id="edit-description" placeholder="Description (optional)" rows="3"></textarea>
+        </div>
+        <div class="form-row form-options">
+          <div class="form-group">
+            <label for="edit-priority">Priority</label>
+            <select id="edit-priority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-due-date">Due Date</label>
+            <input type="date" id="edit-due-date">
+          </div>
+          <div class="form-group">
+            <label for="edit-category">Category</label>
+            <input type="text" id="edit-category" placeholder="e.g. Work, Personal">
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancel-edit-btn" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
