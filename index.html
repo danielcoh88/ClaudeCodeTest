@@ -9,8 +9,19 @@
 <body>
   <div class="app-container">
     <header>
-      <h1>Task Manager</h1>
-      <p class="subtitle">Organize your work, get things done</p>
+      <div class="header-row">
+        <div>
+          <h1>Task Manager</h1>
+          <p class="subtitle">Organize your work, get things done</p>
+        </div>
+        <div class="header-actions">
+          <button id="theme-toggle-btn" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode (Ctrl+D)">
+            <span class="theme-icon-light">☀️</span>
+            <span class="theme-icon-dark">🌙</span>
+          </button>
+          <button id="shortcuts-btn" class="icon-btn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">⌨️</button>
+        </div>
+      </div>
     </header>
 
     <section class="task-form-section">
@@ -78,8 +89,39 @@
     </section>
 
     <footer class="app-footer">
+      <div class="footer-actions">
+        <button id="export-btn" class="footer-btn" title="Export tasks (Ctrl+E)">Export</button>
+        <button id="import-btn" class="footer-btn" title="Import tasks (Ctrl+I)">Import</button>
+        <input type="file" id="import-file" accept=".json" class="hidden">
+      </div>
       <button id="clear-completed-btn">Clear Completed</button>
     </footer>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcuts-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content shortcuts-content">
+      <h2>Keyboard Shortcuts</h2>
+      <div class="shortcuts-list">
+        <div class="shortcut"><kbd>N</kbd> <span>New task (focus title input)</span></div>
+        <div class="shortcut"><kbd>/</kbd> <span>Focus search</span></div>
+        <div class="shortcut"><kbd>Ctrl+D</kbd> <span>Toggle dark mode</span></div>
+        <div class="shortcut"><kbd>Ctrl+E</kbd> <span>Export tasks</span></div>
+        <div class="shortcut"><kbd>Ctrl+I</kbd> <span>Import tasks</span></div>
+        <div class="shortcut"><kbd>1</kbd> <span>Show all tasks</span></div>
+        <div class="shortcut"><kbd>2</kbd> <span>Show active tasks</span></div>
+        <div class="shortcut"><kbd>3</kbd> <span>Show completed tasks</span></div>
+        <div class="shortcut"><kbd>Esc</kbd> <span>Close modal</span></div>
+        <div class="shortcut"><kbd>?</kbd> <span>Show this help</span></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="close-shortcuts-btn" class="btn-primary">Got it</button>
+      </div>
+    </div>
   </div>
 
   <!-- Edit Modal -->
